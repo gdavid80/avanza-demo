@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sistema demo de administración de pacientes para Avanza Centro de Rehabilitación.">
+<title>Sistema de pacientes · Avanza</title>
+<style>
+:root{--green:#0f766e;--green-dark:#115e59;--blue:#2563eb;--orange:#f59e0b;--ink:#17233b;--muted:#52627a;--bg:#f4f8f7;--card:#fff;--line:#dce8e5;--danger:#b42318;--radius:20px;--shadow:0 14px 35px rgba(23,35,59,.10)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.muted{color:var(--muted)}.badge{display:inline-flex;padding:.22rem .65rem;border-radius:999px;background:#fef3c7;color:#92400e;font-size:.82rem;font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.6rem 1rem;border:0;border-radius:12px;background:var(--green);color:#fff;font-weight:750;text-decoration:none}.btn:hover{background:var(--green-dark)}.btn.secondary{background:#fff;color:var(--green-dark);border:2px solid var(--green)}.btn.ghost{background:#eef4f3;color:var(--ink)}.btn.danger{background:#fff1f0;color:var(--danger);border:1px solid #fecdca}.btn.small{min-height:38px;padding:.35rem .75rem;border-radius:10px;font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;box-shadow:0 8px 24px rgba(23,35,59,.05)}
+.chip{display:inline-flex;padding:.18rem .6rem;border-radius:999px;font-size:.82rem;font-weight:800;background:#dcfce7;color:#14532d}.chip.warn{background:#fef3c7;color:#92400e}.chip.bad{background:#fee2e2;color:#991b1b}.chip.gray{background:#e5edf4;color:#334155}
+.login{min-height:100vh;display:grid;place-items:center;padding:1rem;background:radial-gradient(circle at 15% 10%,#99f6e4,transparent 30%),radial-gradient(circle at 90% 90%,#bfdbfe,transparent 32%),#eef7f5}
+.login-card{width:min(540px,100%);background:#fff;border:1px solid var(--line);border-radius:28px;padding:2rem;box-shadow:var(--shadow)}
+.brand-mark{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,var(--green),var(--blue));color:#fff;font-size:1.6rem;font-weight:900}
+.login h1{font-size:2rem;line-height:1.15;margin:1rem 0 .4rem}.role-grid{display:grid;gap:.7rem;margin-top:1.3rem}.role-grid button{text-align:left;background:#f8fafc;border:2px solid var(--line);border-radius:16px;padding:1rem;font-weight:800}.role-grid button:hover,.role-grid button:focus-visible{border-color:var(--green);background:#effaf8}
+.demo-note{margin-top:1.2rem;background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:14px;padding:.9rem;font-weight:650}
+.app{display:grid;grid-template-columns:255px 1fr;min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;background:#0f2a2e;color:#d9f2ed;padding:1.25rem;display:flex;flex-direction:column;gap:1rem}
+.sidebar .brand{display:flex;gap:.75rem;align-items:center;color:#fff;text-decoration:none;font-weight:900;line-height:1.15}.sidebar .brand small{display:block;color:#9fc6c0;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase}
+.sidebar nav{display:grid;gap:.4rem;margin-top:.8rem}.nav-btn{border:0;text-align:left;background:transparent;color:#d9f2ed;padding:.78rem .95rem;border-radius:13px;font-weight:750}.nav-btn:hover{background:rgba(255,255,255,.08)}.nav-btn.active{background:var(--green);color:#fff}
+.sidebar-footer{margin-top:auto;display:grid;gap:.55rem}.sidebar-footer button{min-height:42px;border-radius:11px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-weight:700}
+main{padding:1.5rem;max-width:1280px;width:100%;margin:0 auto}.topbar{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem}.topbar h1{margin:0;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15}.user-box{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;font-weight:750}
+.view{display:none}.view.active{display:block}.section-title{font-size:1.55rem;margin:0 0 .3rem}
+.grid-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1.2rem 0}.metric strong{display:block;font-size:1.9rem;line-height:1.1;color:var(--green-dark)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}.list{display:grid;gap:.8rem}.list-item{background:#f8fafc;border:1px solid var(--line);border-radius:16px;padding:1rem}.list-item h3{margin:0 0 .2rem;font-size:1.05rem}.list-item p{margin:.15rem 0;color:var(--muted)}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1rem 0}.quick-grid button{min-height:58px;border-radius:16px;border:2px solid var(--line);background:#fff;font-weight:800}.quick-grid button:hover{border-color:var(--green);background:#effaf8}
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:end;margin:1.2rem 0}.field{display:grid;gap:.35rem;font-weight:750}.field>span{font-size:.92rem}
+input,select,textarea{width:100%;min-height:48px;border:2px solid #cbd8e2;border-radius:12px;padding:.65rem .8rem;background:#fff;color:var(--ink)}textarea{min-height:92px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid rgba(15,118,110,.22);border-color:var(--green)}input[type=checkbox],input[type=range]{min-height:auto;width:auto}input[type=range]{width:100%}
+.toolbar .field{min-width:210px;flex:1}.patient-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}.patient-card h3{margin:.2rem 0;font-size:1.25rem}.patient-meta{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}
+.alert-box{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:.85rem;color:#78350f}.danger-box{background:#fff1f0;border-color:#fecdca;color:#7a271a}
+.progress{height:11px;background:#e5edf4;border-radius:999px;overflow:hidden;margin:.45rem 0 .25rem}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--orange))}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}.form-grid .full{grid-column:1/-1}form.card{display:grid;gap:1rem}.actions{display:flex;flex-wrap:wrap;gap:.7rem}.empty{border:2px dashed #b9cbd5;border-radius:18px;padding:1.5rem;text-align:center;color:var(--muted);background:#fff}
+fieldset{border:2px solid var(--line);border-radius:18px;padding:1rem;margin:0}legend{font-weight:900;padding:0 .4rem;color:var(--green-dark)}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:80;display:grid;place-items:start center;padding:1rem;overflow:auto}.modal-card{width:min(880px,100%);background:#fff;border-radius:24px;padding:1.5rem;box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;align-items:start;gap:1rem}.modal-head h2{margin:.1rem 0 .3rem}
+.drawer{position:fixed;top:0;right:0;width:min(640px,100%);height:100vh;background:#fff;z-index:90;box-shadow:-18px 0 45px rgba(0,0,0,.18);overflow:auto;padding:1.4rem}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.detail-grid>div{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:.85rem}.detail-grid small{display:block;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:.74rem;margin-bottom:.2rem}
+.detail-section{margin-top:1.6rem}.detail-section>h3{font-size:1.15rem;margin:0 0 .7rem;padding-bottom:.35rem;border-bottom:2px solid var(--line)}
+.mini-form{background:#f8fafc;border:1px solid var(--line);border-radius:16px;padding:1rem;display:grid;gap:.8rem;margin:.8rem 0 1rem}.mini-form .form-grid{gap:.7rem}
+.report-text{white-space:pre-wrap;background:#f8fafc;border:1px solid var(--line);border-radius:16px;padding:1rem;font-size:.95rem}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:120;background:var(--ink);color:#fff;padding:.9rem 1.1rem;border-radius:14px;box-shadow:var(--shadow);font-weight:750;max-width:calc(100% - 2rem);text-align:center}
+.bottom-nav{display:none}.stat-row{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line)}.stat-row:last-child{border-bottom:0}
+@media(max-width:980px){.app{grid-template-columns:1fr}.sidebar{display:none}main{padding:1rem 1rem 6.8rem}.grid-metrics,.quick-grid{grid-template-columns:repeat(2,1fr)}.grid-2,.patient-list,.form-grid,.detail-grid{grid-template-columns:1fr}.bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;background:#0f2a2e;padding:.45rem}.bottom-nav .nav-btn{text-align:center;padding:.65rem .2rem;font-size:.8rem}.overlay{padding:.5rem}}
+@media(max-width:430px){main{padding-inline:.8rem}.topbar{gap:.6rem}}
+@media print{body{background:#fff}.sidebar,.bottom-nav,.topbar,.toast,#loginScreen,.no-print{display:none!important}.app{display:block}main{padding:0;max-width:none}.view{display:none!important}.drawer{position:static!important;width:auto!important;height:auto!important;box-shadow:none!important;overflow:visible!important;padding:0}}
+</style>
+</head>
+<body>
+<section class="login" id="loginScreen">
+  <div class="login-card">
+    <div class="brand-mark" aria-hidden="true">+</div>
+    <h1>Avanza</h1>
+    <p class="muted"><strong>Sistema integral de pacientes</strong><br>Centro de Rehabilitación · Tucumán Capital</p>
+    <p>Ingresá como perfil de demostración:</p>
+    <div class="role-grid">
+      <button type="button" data-role="Dirección">Dirección<br><small class="muted">Acceso completo a la demostración</small></button>
+      <button type="button" data-role="Recepción">Recepción<br><small class="muted">Pacientes, agenda, sesiones y paquetes</small></button>
+      <button type="button" data-role="Terapeuta">Terapeuta<br><small class="muted">Pacientes, agenda, sesiones y objetivos</small></button>
+    </div>
+    <div class="demo-note"><strong>Versión demo:</strong> usa datos ficticios guardados solo en este navegador. El sistema real deberá tener usuarios seguros, base de datos privada, permisos por rol, auditoría y copias de seguridad.</div>
+  </div>
+</section>
+
+<div class="app" id="app" hidden>
+  <aside class="sidebar">
+    <a class="brand" href="#" onclick="return false"><span class="brand-mark" aria-hidden="true">+</span><span>Avanza<small>Centro de Rehabilitación</small></span></a>
+    <nav aria-label="Menú principal">
+      <button class="nav-btn active" data-nav="dashboard" type="button">Inicio</button>
+      <button class="nav-btn" data-nav="pacientes" type="button">Pacientes</button>
+      <button class="nav-btn" data-nav="agenda" type="button">Agenda</button>
+      <button class="nav-btn" data-nav="sesiones" type="button">Sesiones</button>
+      <button class="nav-btn" data-nav="objetivos" type="button">Objetivos</button>
+      <button class="nav-btn" data-nav="paquetes" type="button">Paquetes y pagos</button>
+      <button class="nav-btn" data-nav="equipo" type="button">Equipo</button>
+      <button class="nav-btn" data-nav="reportes" type="button">Reportes</button>
+    </nav>
+    <div class="sidebar-footer">
+      <button type="button" id="exportBtn">Exportar copia (demo)</button>
+      <button type="button" id="resetBtn">Restablecer datos demo</button>
+      <button type="button" id="logoutBtn">Salir</button>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div><h1 id="pageTitle">Inicio</h1><p class="muted" style="margin:.2rem 0 0">Avanza Centro de Rehabilitación</p></div>
+      <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><span class="badge">DEMO · datos ficticios</span><span class="user-box">Perfil: <span id="currentRole">Dirección</span></span></div>
+    </header>
+
+    <section class="view active" id="view-dashboard">
+      <h2 class="section-title">Resumen del centro</h2><p class="muted">Pacientes, agenda, evolución, paquetes y alertas en un solo lugar.</p>
+      <div class="quick-grid">
+        <button type="button" data-goto="pacientes">Pacientes</button><button type="button" data-goto="agenda">Agenda</button><button type="button" data-goto="sesiones">Registrar sesión</button><button type="button" data-goto="objetivos">Ver objetivos</button>
+        <button type="button" data-goto="paquetes">Paquetes</button><button type="button" data-goto="equipo">Equipo</button><button type="button" data-goto="reportes">Reportes</button><button type="button" id="quickNewPatient">+ Nuevo paciente</button>
+      </div>
+      <div class="grid-metrics">
+        <div class="card metric"><span>Pacientes activos</span><strong id="metricPatients">0</strong><span class="muted">con ficha abierta</span></div>
+        <div class="card metric"><span>Turnos de hoy</span><strong id="metricToday">0</strong><span class="muted">según agenda</span></div>
+        <div class="card metric"><span>Asistencia</span><strong id="metricAttendance">0%</strong><span class="muted">sesiones registradas</span></div>
+        <div class="card metric"><span>Ingresos del mes</span><strong id="metricIncome">$0</strong><span class="muted">pagos registrados</span></div>
+      </div>
+      <div class="grid-2">
+        <article class="card"><h2>Próximos turnos</h2><div class="list" id="upcomingList"></div></article>
+        <article class="card"><h2>Alertas</h2><div class="list" id="alertList"></div></article>
+      </div>
+      <article class="card" style="margin-top:1.2rem"><h2>Últimas sesiones</h2><div class="list" id="recentSessionList"></div></article>
+    </section>
+
+    <section class="view" id="view-pacientes">
+      <div style="display:flex;justify-content:space-between;gap:1rem;align-items:end;flex-wrap:wrap"><div><h2 class="section-title">Pacientes</h2><p class="muted">Ficha integral: contacto, salud, apoyos, objetivos, sesiones, documentos y pagos.</p></div><button class="btn" id="addPatientBtn" type="button">+ Nuevo paciente</button></div>
+      <div class="toolbar card" style="padding:1rem">
+        <label class="field"><span>Buscar</span><input id="searchInput" type="search" placeholder="Nombre, DNI, familiar, cobertura, profesional..."></label>
+        <label class="field"><span>Estado</span><select id="statusFilter"><option value="">Todos</option><option>Activo</option><option>En pausa</option><option>Alta</option><option>Inactivo</option></select></label>
+        <label class="field"><span>Profesional</span><select id="professionalFilter"><option value="">Todos</option></select></label>
+      </div>
+      <div class="patient-list" id="patientList"></div>
+    </section>
+
+    <section class="view" id="view-agenda">
+      <h2 class="section-title">Agenda</h2><p class="muted">Turnos por paciente, profesional, fecha, hora y sala. Evita superposiciones del mismo profesional.</p>
+      <form class="card" id="appointmentForm" style="margin:1.2rem 0"><div class="form-grid">
+        <label class="field"><span>Paciente</span><select id="apptPatient" required></select></label>
+        <label class="field"><span>Profesional</span><select id="apptProfessional" required></select></label>
+        <label class="field"><span>Fecha</span><input id="apptDate" type="date" required></label>
+        <label class="field"><span>Hora</span><input id="apptTime" type="time" required></label>
+        <label class="field"><span>Sala / lugar</span><input id="apptRoom" placeholder="Sala 1, gimnasio..."></label>
+        <label class="field"><span>Estado inicial</span><select id="apptStatus"><option>Programado</option><option>Confirmado</option></select></label>
+      </div><div class="actions"><button class="btn" type="submit">Agregar turno</button></div></form>
+      <div class="list" id="appointmentList"></div>
+    </section>
+
+    <section class="view" id="view-sesiones">
+      <h2 class="section-title">Sesiones y evolución</h2><p class="muted">Nota clínica por sesión, asistencia, objetivo trabajado y recomendación para la familia. La asistencia descuenta una sesión.</p>
+      <form class="card" id="sessionForm" style="margin:1.2rem 0"><div class="form-grid">
+        <label class="field"><span>Paciente</span><select id="sessionPatient" required></select></label>
+        <label class="field"><span>Profesional</span><select id="sessionProfessional" required></select></label>
+        <label class="field"><span>Fecha</span><input id="sessionDate" type="date" required></label>
+        <label class="field"><span>Asistencia</span><select id="sessionAttendance"><option>Asistió</option><option>Ausente</option><option>Canceló</option><option>Llegó tarde</option></select></label>
+        <label class="field full"><span>Objetivo trabajado</span><input id="sessionGoal" placeholder="Ej.: equilibrio, comunicación, autonomía..."></label>
+        <label class="field full"><span>Nota de evolución</span><textarea id="sessionNote" required placeholder="Qué se trabajó, cómo respondió, apoyos utilizados y observaciones..."></textarea></label>
+        <label class="field full"><span>Recomendación para la casa</span><textarea id="sessionHome" placeholder="Actividad breve y segura para practicar con la familia..."></textarea></label>
+      </div><div class="actions"><button class="btn" type="submit">Guardar sesión</button></div></form>
+      <div class="list" id="sessionList"></div>
+    </section>
+
+    <section class="view" id="view-objetivos">
+      <h2 class="section-title">Plan terapéutico y objetivos</h2><p class="muted">Seguimiento por paciente y área, con nivel inicial, nivel actual, fecha de revisión y responsable. Desde cada ficha también se pueden cargar objetivos.</p>
+      <div class="list" id="goalsList" style="margin-top:1.2rem"></div>
+    </section>
+
+    <section class="view" id="view-paquetes">
+      <h2 class="section-title">Paquetes y pagos</h2><p class="muted">Sesiones compradas, utilizadas, restantes, pagos y alertas de vencimiento de paquete.</p>
+      <form class="card" id="packageForm" style="margin:1.2rem 0"><div class="form-grid">
+        <label class="field"><span>Paciente</span><select id="packagePatient" required></select></label>
+        <label class="field"><span>Sesiones que compra</span><input id="packageSessions" type="number" min="1" step="1" required></label>
+        <label class="field"><span>Monto pagado ($)</span><input id="packageAmount" type="number" min="0" step="0.01" required></label>
+        <label class="field"><span>Medio de pago</span><select id="packageMethod"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>Obra social</option><option>Otro</option></select></label>
+      </div><div class="actions"><button class="btn" type="submit">Registrar paquete / pago</button></div></form>
+      <div class="grid-2"><article class="card"><h2>Saldo de sesiones</h2><div class="list" id="packageList"></div></article><article class="card"><h2>Últimos pagos</h2><div class="list" id="paymentList"></div></article></div>
+    </section>
+
+    <section class="view" id="view-equipo">
+      <h2 class="section-title">Equipo profesional</h2><p class="muted">Profesionales y áreas que aparecen en pacientes, agenda, sesiones y objetivos.</p>
+      <form class="card" id="teamForm" style="margin:1.2rem 0"><div class="form-grid">
+        <label class="field"><span>Nombre</span><input id="teamName" required></label>
+        <label class="field"><span>Especialidad / área</span><select id="teamSpecialty"><option>Terapia física</option><option>Terapia ocupacional</option><option>Terapia de lenguaje</option><option>Apoyo psicológico</option><option>Apoyo psicopedagógico</option><option>Valoración integral</option><option>Otra</option></select></label>
+        <label class="field"><span>Teléfono</span><input id="teamPhone" type="tel"></label>
+        <label class="field"><span>Correo</span><input id="teamEmail" type="email"></label>
+      </div><div class="actions"><button class="btn" type="submit">Agregar profesional</button></div></form>
+      <div class="patient-list" id="teamList"></div>
+    </section>
+
+    <section class="view" id="view-reportes">
+      <h2 class="section-title">Reportes y respaldo</h2><p class="muted">Indicadores operativos y administrativos de la demostración.</p>
+      <div class="grid-metrics">
+        <div class="card metric"><span>Asistencia</span><strong id="reportAttendance">0%</strong><span class="muted">sobre sesiones cerradas</span></div>
+        <div class="card metric"><span>Sesiones esta semana</span><strong id="reportWeekSessions">0</strong><span class="muted">registradas</span></div>
+        <div class="card metric"><span>Progreso de objetivos</span><strong id="reportGoalProgress">0%</strong><span class="muted">promedio actual</span></div>
+        <div class="card metric"><span>Revisiones vencidas</span><strong id="reportOverdueGoals">0</strong><span class="muted">objetivos por revisar</span></div>
+      </div>
+      <div class="grid-2">
+        <article class="card"><h2>Sesiones por profesional</h2><div id="sessionsByProfessional"></div></article>
+        <article class="card"><h2>Ingresos por medio de pago</h2><div id="incomeByMethod"></div></article>
+        <article class="card"><h2>Pacientes por estado</h2><div id="patientsByStatus"></div></article>
+        <article class="card"><h2>Respaldo demo</h2><p class="muted">Exportá una copia JSON o importá una copia anterior. En producción esto debe reemplazarse por respaldo automático en servidor.</p><div class="actions"><button class="btn" type="button" id="exportBtn2">Exportar JSON</button><button class="btn secondary" type="button" id="exportPatientsCsvBtn">Pacientes CSV</button><button class="btn secondary" type="button" id="exportPaymentsCsvBtn">Pagos CSV</button><label class="btn ghost" for="importFile">Importar copia</label><input id="importFile" type="file" accept="application/json" hidden></div></article>
+      </div>
+      <article class="card" style="margin-top:1.2rem"><h2>Actividad reciente / auditoría demo</h2><div class="list" id="auditList"></div></article>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Menú inferior">
+    <button class="nav-btn active" data-nav="dashboard" type="button">Inicio</button>
+    <button class="nav-btn" data-nav="pacientes" type="button">Pacientes</button>
+    <button class="nav-btn" data-nav="agenda" type="button">Agenda</button>
+    <button class="nav-btn" data-nav="sesiones" type="button">Sesiones</button>
+    <button class="nav-btn" data-nav="reportes" type="button">Reportes</button>
+  </nav>
+</div>
+
+<div class="overlay" id="patientModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="patientFormTitle">
+    <div class="modal-head"><div><h2 id="patientFormTitle">Nuevo paciente</h2><p class="muted">Demo: no cargues datos reales todavía.</p></div><button class="btn ghost small" type="button" id="closeModalBtn">Cerrar</button></div>
+    <form id="patientForm"><input type="hidden" id="patientId">
+      <div class="form-grid">
+        <fieldset class="full"><legend>Datos personales y contacto</legend><div class="form-grid">
+          <label class="field"><span>Nombre y apellido *</span><input id="pName" required></label>
+          <label class="field"><span>DNI</span><input id="pDni"></label>
+          <label class="field"><span>Fecha de nacimiento</span><input id="pBirth" type="date"></label>
+          <label class="field"><span>Ciudad / barrio</span><input id="pCity"></label>
+          <label class="field"><span>Teléfono familiar</span><input id="pPhone" type="tel"></label>
+          <label class="field"><span>Correo familiar</span><input id="pEmail" type="email"></label>
+          <label class="field"><span>Fecha de ingreso</span><input id="pAdmissionDate" type="date"></label>
+          <label class="field"><span>Estado</span><select id="pStatus"><option>Activo</option><option>En pausa</option><option>Alta</option><option>Inactivo</option></select></label>
+        </div></fieldset>
+        <fieldset class="full"><legend>Familia, responsables y autorizaciones</legend><div class="form-grid">
+          <label class="field"><span>Familiar / tutor principal</span><input id="pGuardian"></label>
+          <label class="field"><span>Relación</span><input id="pGuardianRelation" placeholder="Madre, padre, tutor..."></label>
+          <label class="field"><span>Contacto de emergencia</span><input id="pEmergency"></label>
+          <label class="field"><span>Consentimiento informado</span><select id="pConsent"><option>Pendiente</option><option>Sí</option><option>No</option></select></label>
+          <label class="field full"><span>Personas autorizadas a retirar al paciente</span><textarea id="pAuthorized" placeholder="Nombre y relación de cada persona autorizada..."></textarea></label>
+        </div></fieldset>
+        <fieldset class="full"><legend>Salud y cobertura</legend><div class="form-grid">
+          <label class="field"><span>Obra social / prepaga</span><input id="pCoverage"></label>
+          <label class="field"><span>N.º de afiliado</span><input id="pCoverageNumber"></label>
+          <label class="field"><span>Médico derivante</span><input id="pDoctor"></label>
+          <label class="field"><span>CIE-10 / código (opcional)</span><input id="pIcd"></label>
+          <label class="field full"><span>Diagnóstico / motivo de rehabilitación</span><textarea id="pDiagnosis" placeholder="Resumen terapéutico necesario para el equipo..."></textarea></label>
+          <label class="field"><span>Alergias</span><input id="pAllergies"></label>
+          <label class="field"><span>Medicación habitual</span><input id="pMedication"></label>
+          <label class="field full"><span>Riesgos o cuidados especiales</span><textarea id="pRisks" placeholder="Convulsiones, movilidad, caídas, alimentación, salud general..."></textarea></label>
+        </div></fieldset>
+        <fieldset class="full"><legend>Comunicación, apoyos y conducta</legend><div class="form-grid">
+          <label class="field full"><span>Cómo se comunica</span><textarea id="pCommunication" placeholder="Habla, señas, apoyos visuales, dispositivo, gestos..."></textarea></label>
+          <label class="field full"><span>Movilidad y acceso</span><textarea id="pMobility" placeholder="Camina, silla de ruedas, asistencia en traslados, escaleras..."></textarea></label>
+          <label class="field full"><span>Estrategias que ayudan / conducta</span><textarea id="pBehavior" placeholder="Qué le ayuda a calmarse, anticipar cambios, pausas, intereses..."></textarea></label>
+          <label class="field full"><span>Necesidades sensoriales y apoyos</span><textarea id="pSupports" placeholder="Ruido, luz, texturas, apoyos visuales, rutina, supervisión..."></textarea></label>
+        </div></fieldset>
+        <fieldset class="full"><legend>Administración</legend><div class="form-grid">
+          <label class="field"><span>Profesional responsable</span><select id="pProfessionalId"></select></label>
+          <label class="field"><span>Resumen breve visible en listados</span><input id="pSummary"></label>
+          <label class="field"><span>Sesiones del paquete (total)</span><input id="pPackageTotal" type="number" min="0" step="1" value="0"></label>
+          <label class="field"><span>Sesiones ya utilizadas</span><input id="pPackageUsed" type="number" min="0" step="1" value="0"></label>
+        </div></fieldset>
+      </div>
+      <div class="actions" style="margin-top:1rem"><button class="btn" type="submit">Guardar paciente</button><button class="btn secondary" type="button" id="cancelModalBtn">Cancelar</button></div>
+    </form>
+  </div>
+</div>
+
+<aside class="drawer" id="patientDrawer" hidden aria-labelledby="detailTitle">
+  <div style="display:flex;justify-content:space-between;gap:1rem;align-items:start" class="no-print"><div><span class="badge">Ficha integral demo</span><h2 id="detailTitle" style="margin:.4rem 0">Paciente</h2><p class="muted" id="detailSubtitle" style="margin:0"></p></div><button class="btn ghost small" type="button" id="closeDrawerBtn">Cerrar</button></div>
+  <div id="detailContent"></div>
+</aside>
+
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+const STORAGE_KEY='avanzaSistemaPacientesDemoV2';
+const titles={dashboard:'Inicio',pacientes:'Pacientes',agenda:'Agenda',sesiones:'Sesiones',objetivos:'Objetivos terapéuticos',paquetes:'Paquetes y pagos',equipo:'Equipo profesional',reportes:'Reportes'};
+const roleViews={
+  'Dirección':['dashboard','pacientes','agenda','sesiones','objetivos','paquetes','equipo','reportes'],
+  'Recepción':['dashboard','pacientes','agenda','sesiones','paquetes','reportes'],
+  'Terapeuta':['dashboard','pacientes','agenda','sesiones','objetivos']
+};
+let currentRole='Dirección';
+let state=normalizeState(loadState());
+
+function isoDate(offset=0){const d=new Date();d.setDate(d.getDate()+offset);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function uid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36);}
+function esc(v=''){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function fmtDate(v){if(!v)return'—';const[y,m,d]=v.split('-');return`${d}/${m}/${y}`;}
+function fmtMoney(v){return new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(Number(v||0));}
+function ageFrom(birth){if(!birth)return'—';const b=new Date(birth+'T00:00:00');const n=new Date();let a=n.getFullYear()-b.getFullYear();const m=n.getMonth()-b.getMonth();if(m<0||(m===0&&n.getDate()<b.getDate()))a--;return`${a} años`;}
+function remaining(p){return Math.max(0,Number(p.packageTotal||0)-Number(p.packageUsed||0));}
+function teamMember(id){return (state.team||[]).find(t=>t.id===id);}
+function teamName(id,fallback=''){const t=teamMember(id);return t?`${t.name} · ${t.specialty}`:(fallback||'Sin asignar');}
+function patientProfessionalName(p){return teamName(p.professionalId,p.professional||'');}
+function findPatient(id){return state.patients.find(p=>p.id===id);}
+function statusChip(s){return s==='Activo'?'':(s==='En pausa'?' warn':(s==='Alta'?' gray':' bad'));}
+function allAlerts(p){return [p.allergies&&('Alergias: '+p.allergies),p.risks&&('Riesgos/cuidados: '+p.risks),p.alerts&&p.alerts].filter(Boolean).join(' · ');}
+
+function defaultTeam(){return[
+ {id:'t-fisica',name:'Lic. Demo Física',specialty:'Terapia física',phone:'381-0001001',email:'fisica@demo.local',active:true},
+ {id:'t-ocupacional',name:'Lic. Demo Ocupacional',specialty:'Terapia ocupacional',phone:'381-0001002',email:'ocupacional@demo.local',active:true},
+ {id:'t-lenguaje',name:'Lic. Demo Lenguaje',specialty:'Terapia de lenguaje',phone:'381-0001003',email:'lenguaje@demo.local',active:true},
+ {id:'t-psicologia',name:'Lic. Demo Psicología',specialty:'Apoyo psicológico',phone:'381-0001004',email:'psicologia@demo.local',active:true}
+];}
+function seedState(){
+ const team=defaultTeam();
+ return {
+  team,
+  patients:[
+   {id:'demo1',name:'Ana Pérez (demo)',dni:'00.000.001',birth:'2016-05-12',city:'Tucumán Capital',phone:'381-0000001',email:'familia@demo.local',admissionDate:isoDate(-45),status:'Activo',guardian:'María Pérez (demo)',guardianRelation:'Madre',emergency:'María Pérez — 381-0000001',authorized:'María Pérez, Juan Pérez',consent:'Sí',coverage:'Obra social demo',coverageNumber:'AF-001',doctor:'Médico demo',icd:'',diagnosis:'Trabajo de comunicación, autonomía y participación.',summary:'Comunicación y autonomía',allergies:'Sin alergias conocidas (demo)',medication:'Sin medicación informada (demo)',risks:'Anticipar cambios de rutina.',communication:'Se comunica con palabras cortas y apoyos visuales.',mobility:'Camina sin asistencia.',behavior:'Ayudan rutinas cortas, intereses musicales y pausas breves.',supports:'Apoyos visuales; ambiente tranquilo.',alerts:'Anticipar cambios con apoyos visuales.',professionalId:'t-ocupacional',packageTotal:20,packageUsed:12,
+    goals:[{id:uid(),area:'Terapia ocupacional',description:'Completar una secuencia diaria con apoyos visuales',baseline:1,current:3,target:5,targetDate:isoDate(30),reviewDate:isoDate(3),responsibleId:'t-ocupacional',status:'En curso'}],
+    documents:[{id:uid(),type:'Consentimiento',name:'Consentimiento informado demo.pdf',date:isoDate(-45),consent:'Sí',notes:'Archivo demo, sin datos reales'}],
+    homeTasks:[{id:uid(),title:'Practicar secuencia con pictogramas',instructions:'5 minutos por día, con apoyo familiar.',dueDate:isoDate(4),assignedTo:'Familia',done:false}],
+    history:[{id:uid(),date:isoDate(-2),professionalId:'t-ocupacional',professional:'Terapia ocupacional',attendance:'Asistió',goal:'Autonomía en una actividad diaria',note:'Completó la secuencia con apoyos visuales y pidió una pausa breve.',home:'Practicar la misma secuencia 5 minutos en casa.'}]},
+   {id:'demo2',name:'Lucas Gómez (demo)',dni:'00.000.002',birth:'2012-09-03',city:'Tucumán Capital',phone:'381-0000002',email:'familia2@demo.local',admissionDate:isoDate(-80),status:'Activo',guardian:'Juan Gómez (demo)',guardianRelation:'Padre',emergency:'Juan Gómez — 381-0000002',authorized:'Juan Gómez, Ana Gómez',consent:'Sí',coverage:'Prepaga demo',coverageNumber:'AF-002',doctor:'Médico demo',icd:'',diagnosis:'Movilidad, coordinación y fuerza funcional.',summary:'Movilidad y coordinación',allergies:'Sin alergias conocidas (demo)',medication:'Sin medicación informada (demo)',risks:'Supervisión en traslados.',communication:'Comprende indicaciones simples y concretas.',mobility:'Necesita asistencia cercana en algunos traslados.',behavior:'Responde bien a instrucciones cortas y refuerzo positivo.',supports:'Supervisión en movilidad.',alerts:'Necesita supervisión en traslados.',professionalId:'t-fisica',packageTotal:20,packageUsed:18,
+    goals:[{id:uid(),area:'Terapia física',description:'Mejorar equilibrio y desplazamiento seguro',baseline:2,current:4,target:5,targetDate:isoDate(20),reviewDate:isoDate(-1),responsibleId:'t-fisica',status:'En curso'}],
+    documents:[{id:uid(),type:'Informe médico',name:'Informe de derivación demo.pdf',date:isoDate(-80),consent:'Sí',notes:'Demo'}],
+    homeTasks:[{id:uid(),title:'Caminata y ejercicios indicados',instructions:'Solo actividades indicadas por el profesional.',dueDate:isoDate(2),assignedTo:'Familia',done:true}],
+    history:[{id:uid(),date:isoDate(-1),professionalId:'t-fisica',professional:'Terapia física',attendance:'Asistió',goal:'Equilibrio y desplazamiento',note:'Mejor tolerancia al esfuerzo. Se trabajó con apoyo cercano.',home:'Caminata corta y ejercicios indicados.'}]},
+   {id:'demo3',name:'Carmen Ruiz (demo)',dni:'00.000.003',birth:'1985-01-20',city:'Tucumán Capital',phone:'381-0000003',email:'familia3@demo.local',admissionDate:isoDate(-20),status:'Activo',guardian:'Familiar demo',guardianRelation:'Familiar',emergency:'Familiar demo — 381-0000003',authorized:'Familiar demo',consent:'Pendiente',coverage:'Sin cobertura demo',coverageNumber:'',doctor:'',icd:'',diagnosis:'Rehabilitación funcional y seguimiento semanal.',summary:'Rehabilitación funcional',allergies:'Consultar antes de cada sesión (demo)',medication:'Confirmar medicación indicada por la familia',risks:'Confirmar estado general antes de la sesión.',communication:'Comunicación verbal.',mobility:'Sin asistencia informada.',behavior:'Sin observaciones cargadas.',supports:'Sin apoyos cargados.',alerts:'Confirmar medicación antes de la sesión.',professionalId:'t-fisica',packageTotal:10,packageUsed:3,goals:[],documents:[],homeTasks:[],history:[]}
+  ],
+  appointments:[
+   {id:uid(),patientId:'demo1',date:isoDate(0),time:'09:00',professionalId:'t-ocupacional',professional:'Terapia ocupacional',room:'Sala 1',status:'Confirmado'},
+   {id:uid(),patientId:'demo2',date:isoDate(0),time:'10:30',professionalId:'t-fisica',professional:'Terapia física',room:'Gimnasio',status:'Programado'},
+   {id:uid(),patientId:'demo3',date:isoDate(1),time:'11:00',professionalId:'t-fisica',professional:'Terapia física',room:'Sala 2',status:'Programado'},
+   {id:uid(),patientId:'demo1',date:isoDate(2),time:'09:00',professionalId:'t-ocupacional',professional:'Terapia ocupacional',room:'Sala 1',status:'Programado'}
+  ],
+  payments:[
+   {id:uid(),patientId:'demo2',date:isoDate(-3),amount:120000,method:'Transferencia',sessions:20,concept:'Paquete de sesiones'},
+   {id:uid(),patientId:'demo3',date:isoDate(-6),amount:70000,method:'Efectivo',sessions:10,concept:'Paquete de sesiones'}
+  ],
+  audit:[]
+ };
+}
+function normalizeState(s){
+ if(!s||!Array.isArray(s.patients)) s=seedState();
+ s.team=Array.isArray(s.team)&&s.team.length?s.team:defaultTeam();
+ s.appointments=Array.isArray(s.appointments)?s.appointments:[];
+ s.payments=Array.isArray(s.payments)?s.payments:[];
+ s.audit=Array.isArray(s.audit)?s.audit:[];
+ s.patients.forEach(p=>{
+  p.history=Array.isArray(p.history)?p.history:[];
+  p.goals=Array.isArray(p.goals)?p.goals:[];
+  p.documents=Array.isArray(p.documents)?p.documents:[];
+  p.homeTasks=Array.isArray(p.homeTasks)?p.homeTasks:[];
+  p.diagnosis=p.diagnosis||p.summary||'';
+  p.summary=p.summary||p.diagnosis||'';
+  p.consent=p.consent||'Pendiente';
+  p.admissionDate=p.admissionDate||'';
+  if(!p.professionalId && p.professional){
+    const found=s.team.find(t=>`${t.name} ${t.specialty}`.toLowerCase().includes(String(p.professional).toLowerCase())||String(p.professional).toLowerCase().includes(t.specialty.toLowerCase()));
+    if(found)p.professionalId=found.id;
+  }
+ });
+ return s;
+}
+function loadState(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw)return JSON.parse(raw);}catch(e){}const seeded=seedState();try{localStorage.setItem(STORAGE_KEY,JSON.stringify(seeded));}catch(e){}return seeded;}
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){showToast('No se pudo guardar en este navegador.');}}
+function audit(action){state.audit.unshift({id:uid(),date:isoDate(0),time:new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}),user:currentRole,action});state.audit=state.audit.slice(0,200);}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.hidden=false;clearTimeout(showToast._t);showToast._t=setTimeout(()=>t.hidden=true,3400);}
+
+function allowedViews(){return roleViews[currentRole]||roleViews['Dirección'];}
+function applyRole(){
+ document.getElementById('currentRole').textContent=currentRole;
+ document.querySelectorAll('.nav-btn').forEach(b=>{b.style.display=allowedViews().includes(b.dataset.nav)?'':'none';});
+}
+window.switchView=function(name){
+ if(!allowedViews().includes(name)){showToast('Tu perfil demo no incluye esa sección.');return;}
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.nav===name));
+ document.getElementById('pageTitle').textContent=titles[name]||'Inicio';window.scrollTo({top:0,behavior:'smooth'});
+};
+
+function teamOptions(selected='',includeEmpty=true){
+ const opts=(state.team||[]).filter(t=>t.active!==false).map(t=>`<option value="${esc(t.id)}" ${t.id===selected?'selected':''}>${esc(t.name)} · ${esc(t.specialty)}</option>`).join('');
+ return (includeEmpty?'<option value="">Sin asignar</option>':'')+opts;
+}
+function populateSelects(){
+ const activePatients=state.patients.filter(p=>p.status!=='Inactivo');
+ const patientOpts=activePatients.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · ${remaining(p)} sesiones</option>`).join('');
+ ['apptPatient','sessionPatient','packagePatient'].forEach(id=>{const el=document.getElementById(id);const cur=el.value;el.innerHTML=patientOpts||'<option value="">Sin pacientes activos</option>';if(activePatients.some(p=>p.id===cur))el.value=cur;});
+ const profFilter=document.getElementById('professionalFilter');const curF=profFilter.value;profFilter.innerHTML='<option value="">Todos</option>'+state.team.map(t=>`<option value="${esc(t.id)}">${esc(t.name)} · ${esc(t.specialty)}</option>`).join('');profFilter.value=curF;
+ const pProf=document.getElementById('pProfessionalId');const curP=pProf.value;pProf.innerHTML=teamOptions(curP||pProf.dataset.selected||'');pProf.dataset.selected='';
+ const apptProf=document.getElementById('apptProfessional');const curA=apptProf.value;apptProf.innerHTML=teamOptions(curA,false);
+ const sessProf=document.getElementById('sessionProfessional');const curS=sessProf.value;sessProf.innerHTML=teamOptions(curS,false);
+}
+function getAllSessions(){const all=[];state.patients.forEach(p=>(p.history||[]).forEach(h=>all.push({patient:p,...h})));return all.sort((a,b)=>String(b.date).localeCompare(String(a.date)));}
+function sessionCard(p,h){return `<div class="list-item"><h3>${esc(p.name)} · ${fmtDate(h.date)}</h3><p><strong>${esc(h.professional||'Sesión')}</strong> · ${esc(h.attendance||'')}</p>${h.goal?`<p><strong>Objetivo:</strong> ${esc(h.goal)}</p>`:''}<p>${esc(h.note||'')}</p>${h.home?`<p><strong>En casa:</strong> ${esc(h.home)}</p>`:''}</div>`;}
+function goalProgress(g){const target=Number(g.target||5)||5;return Math.min(100,Math.round((Number(g.current||0)/target)*100));}
+function goalCard(p,g,showPatient=true){
+ const overdue=g.reviewDate && g.reviewDate<isoDate(0) && g.status!=='Logrado';
+ return `<div class="list-item"><div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"><div><h3>${esc(showPatient?p.name+' · ':'')}${esc(g.area||'Objetivo')}</h3><p>${esc(g.description||'')}</p></div><span class="chip ${overdue?'bad':''}">${overdue?'Revisión vencida':esc(g.status||'En curso')}</span></div>
+ <div class="progress"><span style="width:${goalProgress(g)}%"></span></div>
+ <p>Nivel inicial: <strong>${esc(g.baseline??0)}</strong> · Actual: <strong>${esc(g.current??0)}</strong> de ${esc(g.target??5)} · ${goalProgress(g)}%</p>
+ <p>Responsable: ${esc(teamName(g.responsibleId))} · Meta: ${fmtDate(g.targetDate)} · Revisión: ${fmtDate(g.reviewDate)}</p>
+ <label class="field"><span>Actualizar nivel actual (0 a ${esc(g.target??5)})</span><input type="range" min="0" max="${esc(g.target??5)}" step="0.5" value="${esc(g.current??0)}" onchange="updateGoalProgress('${p.id}','${g.id}',this.value)"></label></div>`;
+}
+window.updateGoalProgress=function(patientId,goalId,value){
+ const p=findPatient(patientId);if(!p)return;const g=(p.goals||[]).find(x=>x.id===goalId);if(!g)return;
+ g.current=Number(value); if(Number(g.current)>=Number(g.target||5))g.status='Logrado'; else if(g.status==='Logrado')g.status='En curso';
+ audit(`Actualizó progreso del objetivo de ${p.name}`);saveState();renderAll();if(!document.getElementById('patientDrawer').hidden)openPatient(patientId,true);showToast('Objetivo actualizado.');
+};
+
+function renderDashboard(){
+ const active=state.patients.filter(p=>p.status==='Activo');
+ document.getElementById('metricPatients').textContent=active.length;
+ document.getElementById('metricToday').textContent=state.appointments.filter(a=>a.date===isoDate(0)&&a.status!=='Cancelado').length;
+ const sessions=getAllSessions();const closed=sessions.filter(s=>['Asistió','Ausente','Canceló','Llegó tarde'].includes(s.attendance));
+ const attended=sessions.filter(s=>s.attendance==='Asistió'||s.attendance==='Llegó tarde').length;
+ document.getElementById('metricAttendance').textContent=(closed.length?Math.round(attended/closed.length*100):0)+'%';
+ const now=new Date();const income=state.payments.filter(p=>{const d=new Date(p.date+'T00:00:00');return d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();}).reduce((s,p)=>s+Number(p.amount||0),0);
+ document.getElementById('metricIncome').textContent=fmtMoney(income);
+ const upcoming=[...state.appointments].filter(a=>a.date>=isoDate(0)&&a.status!=='Cancelado').sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,5);
+ document.getElementById('upcomingList').innerHTML=upcoming.length?upcoming.map(a=>{const p=findPatient(a.patientId);return `<div class="list-item"><h3>${esc(p?.name||'Paciente')} · ${esc(a.time)}</h3><p>${fmtDate(a.date)} · ${esc(a.professional||teamName(a.professionalId))} · ${esc(a.room||'Sin sala')}</p><span class="chip ${a.status==='Confirmado'?'':'warn'}">${esc(a.status)}</span></div>`;}).join(''):'<div class="empty">No hay turnos próximos.</div>';
+ const alerts=[];
+ active.forEach(p=>{
+   if(remaining(p)<=3)alerts.push(`<div class="list-item"><h3>${esc(p.name)}</h3><p>Le quedan <strong>${remaining(p)}</strong> sesiones.</p><span class="chip warn">Revisar paquete</span></div>`);
+   const critical=[p.allergies&&('Alergias: '+p.allergies),p.risks&&('Cuidados: '+p.risks)].filter(Boolean).join(' · ');
+   if(critical)alerts.push(`<div class="list-item"><h3>${esc(p.name)}</h3><p>${esc(critical)}</p><span class="chip bad">Ver ficha</span></div>`);
+   (p.goals||[]).forEach(g=>{if(g.reviewDate&&g.reviewDate<isoDate(0)&&g.status!=='Logrado')alerts.push(`<div class="list-item"><h3>${esc(p.name)}</h3><p>Objetivo vencido para revisión: ${esc(g.description||g.area||'')}</p><span class="chip bad">Revisar objetivo</span></div>`);});
+ });
+ document.getElementById('alertList').innerHTML=alerts.length?alerts.slice(0,6).join(''):'<div class="empty">Sin alertas por ahora.</div>';
+ const recent=getAllSessions().slice(0,5);
+ document.getElementById('recentSessionList').innerHTML=recent.length?recent.map(s=>sessionCard(s.patient,s)).join(''):'<div class="empty">Todavía no hay sesiones registradas.</div>';
+}
+
+function renderPatients(){
+ const q=document.getElementById('searchInput').value.trim().toLowerCase();
+ const status=document.getElementById('statusFilter').value;
+ const prof=document.getElementById('professionalFilter').value;
+ const list=state.patients.filter(p=>{
+   const hay=[p.name,p.dni,p.guardian,p.phone,p.email,p.coverage,p.doctor,p.diagnosis,p.summary,patientProfessionalName(p)].join(' ').toLowerCase();
+   return (!q||hay.includes(q))&&(!status||p.status===status)&&(!prof||p.professionalId===prof);
+ });
+ const el=document.getElementById('patientList');
+ if(!list.length){el.innerHTML='<div class="empty">No se encontraron pacientes con ese criterio.</div>';return;}
+ el.innerHTML=list.map(p=>{
+  const r=remaining(p);const percent=p.packageTotal?Math.round((p.packageUsed/p.packageTotal)*100):0;const alerts=allAlerts(p);
+  return `<article class="card patient-card"><span class="chip ${statusChip(p.status)}">${esc(p.status)}</span> <span class="chip gray">${esc(p.consent||'Pendiente')}</span>
+  <h3>${esc(p.name)}</h3><p class="muted" style="margin:.2rem 0">${ageFrom(p.birth)} · ${esc(patientProfessionalName(p))}</p>
+  <p style="margin:.2rem 0"><strong>Motivo:</strong> ${esc(p.diagnosis||p.summary||'Sin cargar')}</p>
+  <div class="patient-meta"><span class="chip gray">${r} sesiones restantes</span><span class="chip gray">${esc(p.coverage||'Sin cobertura cargada')}</span><span class="chip gray">${esc(p.guardian||'Sin familiar/tutor')}</span></div>
+  <div class="progress"><span style="width:${Math.min(100,percent)}%"></span></div><small class="muted">${esc(p.packageUsed||0)} de ${esc(p.packageTotal||0)} sesiones utilizadas</small>
+  ${alerts?`<div class="alert-box danger-box" style="margin-top:.8rem"><strong>Atención:</strong> ${esc(alerts)}</div>`:''}
+  <div class="actions" style="margin-top:1rem"><button class="btn small" type="button" onclick="openPatient('${p.id}')">Ver ficha completa</button><button class="btn secondary small" type="button" onclick="editPatient('${p.id}')">Editar</button></div></article>`;
+ }).join('');
+}
+
+function renderAppointments(){
+ const list=[...state.appointments].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));const el=document.getElementById('appointmentList');
+ if(!list.length){el.innerHTML='<div class="empty">No hay turnos cargados.</div>';return;}
+ el.innerHTML=list.map(a=>{const p=findPatient(a.patientId);const chip=a.status==='Completado'?'':(a.status==='Cancelado'?'bad':(a.status==='Confirmado'?'':'warn'));
+ return `<div class="list-item"><div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"><div><h3>${esc(p?.name||'Paciente')}</h3><p>${fmtDate(a.date)} · ${esc(a.time)} · ${esc(a.professional||teamName(a.professionalId))}${a.room?' · '+esc(a.room):''}</p></div><span class="chip ${chip}">${esc(a.status)}</span></div><div class="actions no-print" style="margin-top:.7rem"><button class="btn small" type="button" onclick="setAppointmentStatus('${a.id}','Completado')">Marcar realizado</button><button class="btn ghost small" type="button" onclick="setAppointmentStatus('${a.id}','Cancelado')">Cancelar</button></div></div>`;}).join('');
+}
+window.setAppointmentStatus=function(id,status){const a=state.appointments.find(x=>x.id===id);if(!a)return;a.status=status;audit(`Actualizó turno a ${status}`);saveState();renderAll();showToast('Turno actualizado.');};
+
+function renderSessions(){const s=getAllSessions();document.getElementById('sessionList').innerHTML=s.length?s.map(x=>sessionCard(x.patient,x)).join(''):'<div class="empty">Todavía no hay sesiones registradas.</div>';}
+function renderGoals(){
+ const cards=[];
+ state.patients.forEach(p=>(p.goals||[]).forEach(g=>cards.push({p,g})));
+ cards.sort((a,b)=>String(a.g.reviewDate||'9999').localeCompare(String(b.g.reviewDate||'9999')));
+ document.getElementById('goalsList').innerHTML=cards.length?cards.map(x=>goalCard(x.p,x.g,true)).join(''):'<div class="empty">Todavía no hay objetivos cargados. Abrí la ficha de un paciente para agregar el primero.</div>';
+}
+function renderPackages(){
+ const active=state.patients.filter(p=>p.status!=='Inactivo');
+ document.getElementById('packageList').innerHTML=active.length?active.map(p=>{const r=remaining(p);const pc=p.packageTotal?Math.round(p.packageUsed/p.packageTotal*100):0;return `<div class="list-item"><h3>${esc(p.name)}</h3><p>${r} sesiones restantes de ${esc(p.packageTotal)}</p><div class="progress"><span style="width:${Math.min(100,pc)}%"></span></div><span class="chip ${r<=3?'warn':''}">${r<=3?'Paquete por terminar':'En curso'}</span></div>`;}).join(''):'<div class="empty">No hay paquetes.</div>';
+ const pays=[...state.payments].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,8);
+ document.getElementById('paymentList').innerHTML=pays.length?pays.map(pay=>{const p=findPatient(pay.patientId);return `<div class="list-item"><h3>${esc(p?.name||'Paciente')}</h3><p>${fmtDate(pay.date)} · ${esc(pay.method)} · ${esc(pay.sessions)} sesiones</p><strong>${fmtMoney(pay.amount)}</strong></div>`;}).join(''):'<div class="empty">No hay pagos registrados.</div>';
+}
+function renderTeam(){
+ const el=document.getElementById('teamList');
+ el.innerHTML=(state.team||[]).map(t=>{
+  const pc=state.patients.filter(p=>p.professionalId===t.id).length;
+  const sc=getAllSessions().filter(s=>s.professionalId===t.id).length;
+  return `<article class="card"><span class="chip ${t.active===false?'gray':''}">${t.active===false?'Inactivo':'Activo'}</span><h3 style="margin:.4rem 0">${esc(t.name)}</h3><p class="muted">${esc(t.specialty)}</p><p>${esc(t.phone||'')} ${t.email?'<br>'+esc(t.email):''}</p><div class="patient-meta"><span class="chip gray">${pc} pacientes</span><span class="chip gray">${sc} sesiones</span></div><button class="btn secondary small" type="button" onclick="toggleTeamActive('${t.id}')">${t.active===false?'Activar':'Pausar'}</button></article>`;
+ }).join('')||'<div class="empty">No hay profesionales cargados.</div>';
+}
+window.toggleTeamActive=function(id){const t=teamMember(id);if(!t)return;t.active=t.active===false?true:false;audit(`Cambió estado de ${t.name}`);saveState();renderAll();showToast('Equipo actualizado.');};
+
+function statRows(map){const entries=Object.entries(map).sort((a,b)=>b[1]-a[1]);return entries.length?entries.map(([k,v])=>`<div class="stat-row"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join(''):'<p class="muted">Sin datos.</p>';}
+function renderReports(){
+ const sessions=getAllSessions();const attended=sessions.filter(s=>s.attendance==='Asistió'||s.attendance==='Llegó tarde').length;const closed=sessions.filter(s=>['Asistió','Ausente','Canceló','Llegó tarde'].includes(s.attendance)).length;
+ document.getElementById('reportAttendance').textContent=(closed?Math.round(attended/closed*100):0)+'%';
+ const weekStart=isoDate(-new Date().getDay());const weekEnd=isoDate(6-new Date().getDay());
+ document.getElementById('reportWeekSessions').textContent=sessions.filter(s=>s.date>=weekStart&&s.date<=weekEnd).length;
+ const goals=[];state.patients.forEach(p=>(p.goals||[]).forEach(g=>goals.push(g)));
+ document.getElementById('reportGoalProgress').textContent=(goals.length?Math.round(goals.reduce((s,g)=>s+goalProgress(g),0)/goals.length):0)+'%';
+ document.getElementById('reportOverdueGoals').textContent=goals.filter(g=>g.reviewDate&&g.reviewDate<isoDate(0)&&g.status!=='Logrado').length;
+ const byProf={};sessions.forEach(s=>{const k=s.professional||teamName(s.professionalId);byProf[k]=(byProf[k]||0)+1;});
+ document.getElementById('sessionsByProfessional').innerHTML=statRows(byProf);
+ const byMethod={};state.payments.forEach(p=>{byMethod[p.method||'Otro']=(byMethod[p.method||'Otro']||0)+Number(p.amount||0);});
+ document.getElementById('incomeByMethod').innerHTML=Object.keys(byMethod).length?Object.entries(byMethod).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="stat-row"><span>${esc(k)}</span><strong>${fmtMoney(v)}</strong></div>`).join(''):'<p class="muted">Sin pagos.</p>';
+ const byStatus={};state.patients.forEach(p=>byStatus[p.status]=(byStatus[p.status]||0)+1);
+ document.getElementById('patientsByStatus').innerHTML=statRows(byStatus);
+ document.getElementById('auditList').innerHTML=(state.audit||[]).length?state.audit.slice(0,10).map(a=>`<div class="list-item"><strong>${esc(a.action)}</strong><p>${fmtDate(a.date)} ${esc(a.time||'')} · ${esc(a.user||'')}</p></div>`).join(''):'<p class="muted">Todavía no hay actividad registrada en esta demo.</p>';
+}
+function renderAll(){populateSelects();renderDashboard();renderPatients();renderAppointments();renderSessions();renderGoals();renderPackages();renderTeam();renderReports();}
+
+function familyReportText(p){
+ const goals=(p.goals||[]).map(g=>`• ${g.area||'Objetivo'}: ${g.description||''} (actual ${g.current??0}/${g.target??5})`).join('\n')||'• Sin objetivos cargados.';
+ const last=[...(p.history||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,3).map(h=>`• ${fmtDate(h.date)} — ${h.professional||''}: ${h.note||''}`).join('\n')||'• Sin sesiones registradas.';
+ const tasks=(p.homeTasks||[]).filter(t=>!t.done).map(t=>`• ${t.title}: ${t.instructions||''}`).join('\n')||'• Sin tareas pendientes.';
+ return `AVANZA CENTRO DE REHABILITACIÓN\nResumen para la familia\n\nPaciente: ${p.name}\nProfesional responsable: ${patientProfessionalName(p)}\nEstado: ${p.status}\nSesiones restantes: ${remaining(p)}\n\nObjetivos:\n${goals}\n\nÚltimas sesiones:\n${last}\n\nPara practicar en casa:\n${tasks}\n\n${p.diagnosis?('Motivo de trabajo: '+p.diagnosis):''}`;
+}
+
+window.openPatient=function(id,keepScroll=false){
+ const p=findPatient(id);if(!p)return;currentPatientId=id;
+ document.getElementById('detailTitle').textContent=p.name;
+ document.getElementById('detailSubtitle').textContent=`${ageFrom(p.birth)} · ${p.status} · ${patientProfessionalName(p)}`;
+ const upcoming=state.appointments.filter(a=>a.patientId===id).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ const pastAppointments=upcoming.filter(a=>a.date<isoDate(0)).slice(-3).reverse();
+ const nextAppointments=upcoming.filter(a=>a.date>=isoDate(0)).slice(0,5);
+ const history=[...(p.history||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const pays=state.payments.filter(x=>x.patientId===id).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const alerts=allAlerts(p);
+ const info=(label,value)=>`<div><small>${label}</small>${esc(value||'—')}</div>`;
+ document.getElementById('detailContent').innerHTML=`
+ ${alerts?`<div class="alert-box danger-box"><strong>Alertas y cuidados:</strong><br>${esc(alerts)}</div>`:''}
+ <div class="detail-section"><h3>Datos personales y contacto</h3><div class="detail-grid">
+   ${info('DNI',p.dni)}${info('Fecha de nacimiento',p.birth?fmtDate(p.birth)+' ('+ageFrom(p.birth)+')':'')}${info('Ciudad / barrio',p.city)}${info('Teléfono familiar',p.phone)}${info('Correo familiar',p.email)}${info('Fecha de ingreso',p.admissionDate?fmtDate(p.admissionDate):'')}
+ </div></div>
+ <div class="detail-section"><h3>Familia y autorizaciones</h3><div class="detail-grid">
+   ${info('Familiar / tutor',p.guardian)}${info('Relación',p.guardianRelation)}${info('Emergencia',p.emergency)}${info('Consentimiento informado',p.consent)}${info('Autorizados a retirar',p.authorized)}
+ </div></div>
+ <div class="detail-section"><h3>Salud y cobertura</h3><div class="detail-grid">
+   ${info('Obra social / prepaga',p.coverage)}${info('N.º afiliado',p.coverageNumber)}${info('Médico derivante',p.doctor)}${info('CIE-10',p.icd)}${info('Alergias',p.allergies)}${info('Medicación habitual',p.medication)}
+ </div>
+ <p style="margin-top:.8rem"><strong>Diagnóstico / motivo:</strong><br>${esc(p.diagnosis||p.summary||'Sin cargar')}</p>
+ <p><strong>Riesgos o cuidados especiales:</strong><br>${esc(p.risks||'Sin cargar')}</p></div>
+ <div class="detail-section"><h3>Comunicación y apoyos</h3><div class="detail-grid">
+   ${info('Cómo se comunica',p.communication)}${info('Movilidad y acceso',p.mobility)}${info('Estrategias que ayudan / conducta',p.behavior)}${info('Necesidades sensoriales y apoyos',p.supports)}
+ </div></div>
+ <div class="detail-section"><h3>Administración</h3><div class="detail-grid">
+   ${info('Estado',p.status)}${info('Profesional responsable',patientProfessionalName(p))}${info('Sesiones totales',p.packageTotal)}${info('Sesiones usadas',p.packageUsed)}${info('Sesiones restantes','<strong>'+remaining(p)+'</strong>')}
+ </div></div>
+
+ <div class="detail-section"><h3>Plan terapéutico y objetivos</h3>
+   ${(p.goals||[]).length?(p.goals.map(g=>goalCard(p,g,false)).join(' <div style="height:.7rem"></div> ')):'<p class="muted">Todavía no hay objetivos cargados.</p>'}
+   <form class="mini-form no-print" id="goalForm"><strong>Agregar objetivo</strong><div class="form-grid">
+     <label class="field"><span>Área</span><input id="goalArea" required placeholder="Terapia física, lenguaje..."></label>
+     <label class="field"><span>Responsable</span><select id="goalResponsible">${teamOptions(p.professionalId,false)}</select></label>
+     <label class="field full"><span>Descripción del objetivo</span><textarea id="goalDescription" required></textarea></label>
+     <label class="field"><span>Nivel inicial (0-5)</span><input id="goalBaseline" type="number" min="0" max="5" step="0.5" value="0"></label>
+     <label class="field"><span>Nivel actual (0-5)</span><input id="goalCurrent" type="number" min="0" max="5" step="0.5" value="0"></label>
+     <label class="field"><span>Fecha meta</span><input id="goalTargetDate" type="date"></label>
+     <label class="field"><span>Fecha de revisión</span><input id="goalReviewDate" type="date"></label>
+   </div><div class="actions"><button class="btn small" type="submit">Agregar objetivo</button></div></form>
+ </div>
+
+ <div class="detail-section"><h3>Turnos</h3>
+   ${nextAppointments.length?`<div class="list">${nextAppointments.map(a=>`<div class="list-item"><strong>${fmtDate(a.date)} ${esc(a.time)}</strong> · ${esc(a.professional||teamName(a.professionalId))}<br><span class="muted">${esc(a.status)}${a.room?' · '+esc(a.room):''}</span></div>`).join('')}</div>`:'<p class="muted">No hay turnos próximos.</p>'}
+   ${pastAppointments.length?`<p class="muted" style="margin-top:.8rem">Últimos turnos: ${pastAppointments.map(a=>fmtDate(a.date)+' '+esc(a.time)+' ('+esc(a.status)+')').join(' · ')}</p>`:''}
+ </div>
+
+ <div class="detail-section"><h3>Historia de sesiones y evolución</h3>
+   ${history.length?`<div class="list">${history.map(h=>sessionCard(p,h)).join('')}</div>`:'<p class="muted">Todavía no hay sesiones registradas.</p>'}
+ </div>
+
+ <div class="detail-section"><h3>Tareas para la casa</h3>
+   ${(p.homeTasks||[]).length?`<div class="list">${p.homeTasks.map(t=>`<label class="list-item" style="display:flex;gap:.8rem;align-items:start"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${p.id}','${t.id}',this.checked)"><span><strong>${esc(t.title)}</strong><br>${esc(t.instructions||'')}<br><small class="muted">Vence: ${fmtDate(t.dueDate)} · ${esc(t.assignedTo||'Familia')}</small></span></label>`).join('')}</div>`:'<p class="muted">No hay tareas cargadas.</p>'}
+   <form class="mini-form no-print" id="taskForm"><strong>Agregar tarea</strong><div class="form-grid">
+     <label class="field"><span>Título</span><input id="taskTitle" required></label>
+     <label class="field"><span>Responsable</span><input id="taskAssigned" value="Familia"></label>
+     <label class="field full"><span>Indicaciones</span><textarea id="taskInstructions"></textarea></label>
+     <label class="field"><span>Fecha límite</span><input id="taskDue" type="date"></label>
+   </div><div class="actions"><button class="btn small" type="submit">Agregar tarea</button></div></form>
+ </div>
+
+ <div class="detail-section"><h3>Documentos</h3>
+   ${(p.documents||[]).length?`<div class="list">${p.documents.map(d=>`<div class="list-item"><h3>${esc(d.name)}</h3><p>${esc(d.type||'Documento')} · ${fmtDate(d.date)}</p><span class="chip ${d.consent==='Sí'?'':'warn'}">Consentimiento: ${esc(d.consent||'Pendiente')}</span>${d.notes?`<p>${esc(d.notes)}</p>`:''}</div>`).join('')}</div>`:'<p class="muted">No hay documentos cargados.</p>'}
+   <form class="mini-form no-print" id="docForm"><strong>Registrar documento</strong><p class="muted" style="margin:0">Demo: se guarda el nombre del archivo, no el archivo real.</p><div class="form-grid">
+     <label class="field"><span>Tipo</span><select id="docType"><option>Consentimiento</option><option>Informe médico</option><option>Estudio</option><option>Autorización</option><option>Informe escolar</option><option>Otro</option></select></label>
+     <label class="field"><span>Fecha</span><input id="docDate" type="date" value="${isoDate(0)}"></label>
+     <label class="field"><span>Nombre del documento</span><input id="docName" required placeholder="Ej.: consentimiento.pdf"></label>
+     <label class="field"><span>Consentimiento</span><select id="docConsent"><option>Pendiente</option><option>Sí</option><option>No</option></select></label>
+     <label class="field full"><span>Archivo (solo demo)</span><input id="docFile" type="file"></label>
+     <label class="field full"><span>Notas</span><textarea id="docNotes"></textarea></label>
+   </div><div class="actions"><button class="btn small" type="submit">Agregar documento</button></div></form>
+ </div>
+
+ <div class="detail-section"><h3>Pagos del paciente</h3>
+   ${pays.length?`<div class="list">${pays.map(pay=>`<div class="list-item"><strong>${fmtMoney(pay.amount)}</strong> · ${fmtDate(pay.date)}<br><span class="muted">${esc(pay.method)} · ${esc(pay.sessions)} sesiones</span></div>`).join('')}</div>`:'<p class="muted">No hay pagos registrados.</p>'}
+ </div>
+
+ <div class="detail-section"><h3>Resumen para la familia</h3><div class="report-text">${esc(familyReportText(p))}</div></div>
+
+ <div class="actions no-print" style="margin:1.2rem 0">
+   <button class="btn" type="button" onclick="editPatient('${p.id}')">Editar ficha</button>
+   <button class="btn secondary" type="button" onclick="goToSession('${p.id}')">Registrar sesión</button>
+   <button class="btn ghost" type="button" onclick="goToPackage('${p.id}')">Registrar pago</button>
+   <button class="btn ghost" type="button" onclick="window.print()">Imprimir ficha</button>
+ </div>`;
+ document.getElementById('patientDrawer').hidden=false;
+ attachDetailForms(p);
+ if(!keepScroll) document.getElementById('patientDrawer').scrollTop=0;
+};
+let currentPatientId=null;
+window.toggleTask=function(patientId,taskId,done){const p=findPatient(patientId);if(!p)return;const t=(p.homeTasks||[]).find(x=>x.id===taskId);if(!t)return;t.done=!!done;audit(`Actualizó tarea de ${p.name}`);saveState();showToast(done?'Tarea marcada como hecha.':'Tarea reabierta.');};
+window.goToSession=function(id){document.getElementById('patientDrawer').hidden=true;switchView('sesiones');document.getElementById('sessionPatient').value=id;window.scrollTo({top:0,behavior:'smooth'});};
+window.goToPackage=function(id){document.getElementById('patientDrawer').hidden=true;switchView('paquetes');document.getElementById('packagePatient').value=id;window.scrollTo({top:0,behavior:'smooth'});};
+function attachDetailForms(p){
+ const goalForm=document.getElementById('goalForm');
+ if(goalForm)goalForm.addEventListener('submit',e=>{e.preventDefault();p.goals=p.goals||[];p.goals.unshift({id:uid(),area:document.getElementById('goalArea').value.trim(),description:document.getElementById('goalDescription').value.trim(),baseline:Number(document.getElementById('goalBaseline').value||0),current:Number(document.getElementById('goalCurrent').value||0),target:5,targetDate:document.getElementById('goalTargetDate').value,reviewDate:document.getElementById('goalReviewDate').value,responsibleId:document.getElementById('goalResponsible').value,status:'En curso'});audit(`Agregó objetivo a ${p.name}`);saveState();renderAll();openPatient(p.id,true);showToast('Objetivo agregado.');});
+ const taskForm=document.getElementById('taskForm');
+ if(taskForm)taskForm.addEventListener('submit',e=>{e.preventDefault();p.homeTasks=p.homeTasks||[];p.homeTasks.unshift({id:uid(),title:document.getElementById('taskTitle').value.trim(),instructions:document.getElementById('taskInstructions').value.trim(),dueDate:document.getElementById('taskDue').value,assignedTo:document.getElementById('taskAssigned').value.trim()||'Familia',done:false});audit(`Agregó tarea para ${p.name}`);saveState();openPatient(p.id,true);showToast('Tarea agregada.');});
+ const docForm=document.getElementById('docForm');
+ if(docForm)docForm.addEventListener('submit',e=>{e.preventDefault();const file=document.getElementById('docFile').files[0];p.documents=p.documents||[];p.documents.unshift({id:uid(),type:document.getElementById('docType').value,name:file?file.name:document.getElementById('docName').value.trim(),date:document.getElementById('docDate').value,consent:document.getElementById('docConsent').value,notes:document.getElementById('docNotes').value.trim()});audit(`Registró documento de ${p.name}`);saveState();openPatient(p.id,true);showToast('Documento registrado en la demo.');});
+}
+
+function openNewPatient(){document.getElementById('patientForm').reset();document.getElementById('patientId').value='';document.getElementById('patientFormTitle').textContent='Nuevo paciente';document.getElementById('pStatus').value='Activo';document.getElementById('pConsent').value='Pendiente';document.getElementById('pAdmissionDate').value=isoDate(0);document.getElementById('pPackageTotal').value=0;document.getElementById('pPackageUsed').value=0;document.getElementById('patientModal').hidden=false;}
+function closeModal(){document.getElementById('patientModal').hidden=true;}
+window.editPatient=function(id){
+ const p=findPatient(id);if(!p)return;document.getElementById('patientDrawer').hidden=true;document.getElementById('patientFormTitle').textContent='Editar paciente';
+ const set=(id,val)=>{document.getElementById(id).value=val??'';};
+ set('patientId',p.id);set('pName',p.name);set('pDni',p.dni);set('pBirth',p.birth);set('pCity',p.city);set('pPhone',p.phone);set('pEmail',p.email);set('pAdmissionDate',p.admissionDate);set('pStatus',p.status||'Activo');set('pGuardian',p.guardian);set('pGuardianRelation',p.guardianRelation);set('pEmergency',p.emergency);set('pConsent',p.consent||'Pendiente');set('pAuthorized',p.authorized);set('pCoverage',p.coverage);set('pCoverageNumber',p.coverageNumber);set('pDoctor',p.doctor);set('pIcd',p.icd);set('pDiagnosis',p.diagnosis||p.summary);set('pAllergies',p.allergies);set('pMedication',p.medication);set('pRisks',p.risks);set('pCommunication',p.communication);set('pMobility',p.mobility);set('pBehavior',p.behavior||p.alerts);set('pSupports',p.supports);set('pSummary',p.summary);set('pPackageTotal',p.packageTotal||0);set('pPackageUsed',p.packageUsed||0);
+ document.getElementById('pProfessionalId').dataset.selected=p.professionalId||'';document.getElementById('pProfessionalId').value=p.professionalId||'';populateSelects();
+ document.getElementById('patientModal').hidden=false;
+};
+
+document.querySelectorAll('[data-role]').forEach(btn=>btn.addEventListener('click',()=>{
+ currentRole=btn.dataset.role;applyRole();
+ document.getElementById('loginScreen').hidden=true;document.getElementById('app').hidden=false;
+ audit('Ingresó al sistema demo');saveState();renderAll();switchView('dashboard');showToast('Bienvenido/a al sistema demo de Avanza.');
+}));
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.nav)));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.goto)));
+document.getElementById('addPatientBtn').addEventListener('click',openNewPatient);
+document.getElementById('quickNewPatient').addEventListener('click',openNewPatient);
+document.getElementById('closeModalBtn').addEventListener('click',closeModal);
+document.getElementById('cancelModalBtn').addEventListener('click',closeModal);
+document.getElementById('patientModal').addEventListener('click',e=>{if(e.target.id==='patientModal')closeModal();});
+document.getElementById('closeDrawerBtn').addEventListener('click',()=>document.getElementById('patientDrawer').hidden=true);
+document.getElementById('searchInput').addEventListener('input',renderPatients);
+document.getElementById('statusFilter').addEventListener('change',renderPatients);
+document.getElementById('professionalFilter').addEventListener('change',renderPatients);
+
+document.getElementById('patientForm').addEventListener('submit',e=>{
+ e.preventDefault();const id=document.getElementById('patientId').value;const val=idx=>document.getElementById(idx).value;
+ const total=Number(val('pPackageTotal')||0),used=Number(val('pPackageUsed')||0);
+ const data={name:val('pName').trim(),dni:val('pDni').trim(),birth:val('pBirth'),city:val('pCity').trim(),phone:val('pPhone').trim(),email:val('pEmail').trim(),admissionDate:val('pAdmissionDate'),status:val('pStatus'),guardian:val('pGuardian').trim(),guardianRelation:val('pGuardianRelation').trim(),emergency:val('pEmergency').trim(),consent:val('pConsent'),authorized:val('pAuthorized').trim(),coverage:val('pCoverage').trim(),coverageNumber:val('pCoverageNumber').trim(),doctor:val('pDoctor').trim(),icd:val('pIcd').trim(),diagnosis:val('pDiagnosis').trim(),summary:val('pSummary').trim()||val('pDiagnosis').trim(),allergies:val('pAllergies').trim(),medication:val('pMedication').trim(),risks:val('pRisks').trim(),communication:val('pCommunication').trim(),mobility:val('pMobility').trim(),behavior:val('pBehavior').trim(),supports:val('pSupports').trim(),alerts:val('pBehavior').trim(),professionalId:val('pProfessionalId'),packageTotal:Math.max(total,used),packageUsed:used};
+ if(id){const p=findPatient(id);Object.assign(p,data);audit(`Editó ficha de ${p.name}`);showToast('Ficha actualizada.');}
+ else{const np={id:uid(),...data,goals:[],documents:[],homeTasks:[],history:[]};state.patients.unshift(np);audit(`Creó paciente demo ${np.name}`);showToast('Paciente creado en la demo.');}
+ saveState();closeModal();renderAll();if(id)openPatient(id);
+});
+
+document.getElementById('appointmentForm').addEventListener('submit',e=>{
+ e.preventDefault();const date=val('apptDate'),time=val('apptTime'),profId=val('apptProfessional');
+ const conflict=state.appointments.some(a=>a.date===date&&a.time===time&&a.professionalId===profId&&a.status!=='Cancelado');
+ if(conflict){showToast('Ese profesional ya tiene un turno en esa fecha y hora.');return;}
+ const patient=findPatient(val('apptPatient'));
+ state.appointments.push({id:uid(),patientId:val('apptPatient'),date,time,professionalId:profId,professional:teamName(profId),room:val('apptRoom').trim(),status:val('apptStatus')});
+ audit(`Agregó turno de ${patient?.name||'paciente'}`);saveState();e.target.reset();setDefaultDates();renderAll();showToast('Turno agregado a la agenda.');
+});
+function val(id){return document.getElementById(id).value;}
+
+document.getElementById('sessionForm').addEventListener('submit',e=>{
+ e.preventDefault();const p=findPatient(val('sessionPatient'));if(!p){showToast('Primero creá un paciente.');return;}
+ const profId=val('sessionProfessional');const attendance=val('sessionAttendance');
+ p.history=p.history||[];p.history.unshift({id:uid(),date:val('sessionDate'),professionalId:profId,professional:teamName(profId),attendance,goal:val('sessionGoal').trim(),note:val('sessionNote').trim(),home:val('sessionHome').trim()});
+ let msg='Sesión guardada.';
+ if(attendance==='Asistió'){if(remaining(p)>0){p.packageUsed=Number(p.packageUsed||0)+1;msg='Sesión guardada y paquete actualizado.';}else msg='Sesión guardada. Ojo: no quedan sesiones en el paquete.';}
+ audit(`Registró sesión de ${p.name}`);saveState();e.target.reset();setDefaultDates();renderAll();showToast(msg);
+});
+
+document.getElementById('packageForm').addEventListener('submit',e=>{
+ e.preventDefault();const p=findPatient(val('packagePatient'));if(!p){showToast('Primero creá un paciente.');return;}
+ const sessions=Number(val('packageSessions')||0),amount=Number(val('packageAmount')||0);
+ p.packageTotal=Number(p.packageTotal||0)+sessions;
+ state.payments.unshift({id:uid(),patientId:p.id,date:isoDate(0),amount,sessions,method:val('packageMethod'),concept:'Paquete de sesiones'});
+ audit(`Registró pago/paquete de ${p.name}`);saveState();e.target.reset();renderAll();showToast('Paquete y pago registrados.');
+});
+
+document.getElementById('teamForm').addEventListener('submit',e=>{
+ e.preventDefault();const member={id:uid(),name:val('teamName').trim(),specialty:val('teamSpecialty'),phone:val('teamPhone').trim(),email:val('teamEmail').trim(),active:true};
+ state.team.push(member);audit(`Agregó profesional ${member.name}`);saveState();e.target.reset();renderAll();showToast('Profesional agregado.');
+});
+
+function download(name,content,type='application/json'){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+function exportJSON(){download('avanza-pacientes-demo.json',JSON.stringify(state,null,2));showToast('Copia demo exportada.');}
+function csvEscape(v){const s=String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function exportPatientsCSV(){const rows=[['Nombre','DNI','Nacimiento','Estado','Profesional','Obra social','Teléfono','Familiar','Total sesiones','Usadas','Restantes','Última sesión']];state.patients.forEach(p=>{const last=[...(p.history||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];rows.push([p.name,p.dni,p.birth,p.status,patientProfessionalName(p),p.coverage,p.phone,p.guardian,p.packageTotal,p.packageUsed,remaining(p),last?last.date:'']);});download('pacientes-demo.csv',rows.map(r=>r.map(csvEscape).join(';')).join('\n'),'text/csv');}
+function exportPaymentsCSV(){const rows=[['Fecha','Paciente','Monto','Medio','Sesiones','Concepto']];state.payments.forEach(pay=>rows.push([pay.date,findPatient(pay.patientId)?.name||'',pay.amount,pay.method,pay.sessions,pay.concept||'']));download('pagos-demo.csv',rows.map(r=>r.map(csvEscape).join(';')).join('\n'),'text/csv');}
+document.getElementById('exportBtn').addEventListener('click',exportJSON);
+document.getElementById('exportBtn2').addEventListener('click',exportJSON);
+document.getElementById('exportPatientsCsvBtn').addEventListener('click',exportPatientsCSV);
+document.getElementById('exportPaymentsCsvBtn').addEventListener('click',exportPaymentsCSV);
+document.getElementById('importFile').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const text=await file.text();const parsed=JSON.parse(text);if(!parsed||!Array.isArray(parsed.patients))throw new Error('formato');state=normalizeState(parsed);audit('Importó una copia demo');saveState();renderAll();showToast('Copia importada correctamente.');}
+ catch(err){showToast('No se pudo importar: revisá que sea el JSON exportado por la demo.');}
+ e.target.value='';
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{if(!confirm('Se restablecerán los datos demo. ¿Continuar?'))return;state=seedState();audit('Restableció datos demo');saveState();renderAll();showToast('Datos demo restablecidos.');});
+document.getElementById('logoutBtn').addEventListener('click',()=>{document.getElementById('app').hidden=true;document.getElementById('loginScreen').hidden=false;document.getElementById('patientDrawer').hidden=true;closeModal();});
+
+function setDefaultDates(){const today=isoDate(0);['apptDate','sessionDate'].forEach(id=>{const el=document.getElementById(id);if(el&&!el.value)el.value=today;});const t=document.getElementById('apptTime');if(t&&!t.value)t.value='09:00';const adm=document.getElementById('pAdmissionDate');if(adm&&!adm.value)adm.value=today;}
+setDefaultDates();
+</script>
+</body>
+</html>
