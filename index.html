@@ -50,7 +50,7 @@ fieldset{border:2px solid var(--line);border-radius:18px;padding:1rem;margin:0}l
 </style>
 </head>
 <body>
-<section class="login" id="loginScreen">
+<section class="login" id="loginScreen" hidden>
   <div class="login-card">
     <div class="brand-mark" aria-hidden="true">+</div>
     <h1>Avanza</h1>
@@ -65,7 +65,7 @@ fieldset{border:2px solid var(--line);border-radius:18px;padding:1rem;margin:0}l
   </div>
 </section>
 
-<div class="app" id="app" hidden>
+<div class="app" id="app">
   <aside class="sidebar">
     <a class="brand" href="#" onclick="return false"><span class="brand-mark" aria-hidden="true">+</span><span>Avanza<small>Centro de Rehabilitación</small></span></a>
     <nav aria-label="Menú principal">
@@ -81,7 +81,7 @@ fieldset{border:2px solid var(--line);border-radius:18px;padding:1rem;margin:0}l
     <div class="sidebar-footer">
       <button type="button" id="exportBtn">Exportar copia (demo)</button>
       <button type="button" id="resetBtn">Restablecer datos demo</button>
-      <button type="button" id="logoutBtn">Salir</button>
+      <button type="button" id="logoutBtn" hidden>Salir</button>
     </div>
   </aside>
 
@@ -609,6 +609,8 @@ document.querySelectorAll('[data-role]').forEach(btn=>btn.addEventListener('clic
  document.getElementById('loginScreen').hidden=true;document.getElementById('app').hidden=false;
  audit('Ingresó al sistema demo');saveState();renderAll();switchView('dashboard');showToast('Bienvenido/a al sistema demo de Avanza.');
 }));
+// Demo para mostrar a clientes: entra directo, sin usuario ni clave (perfil Dirección).
+document.querySelector('[data-role="Dirección"]').click();
 document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.nav)));
 document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.goto)));
 document.getElementById('addPatientBtn').addEventListener('click',openNewPatient);
